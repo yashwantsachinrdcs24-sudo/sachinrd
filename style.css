@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Player */
+.player {
+  width: 320px;
+  background: #0a6102;
+  padding: 25px;
+  border-radius: 16px;
+  color: #e5e7eb;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Album Art */
+.album-art {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover effect */
+.album-art:hover {
+  transform: scale(1.03);
+}
+
+
+.album-art:hover {
+  transform: scale(1.03);
+}
+
+/* Track Info */
+.track-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.track-info h3 {
+  font-size: 1.1rem;
+}
+
+.track-info p {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* Progress */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress {
+  width: 40%;
+  height: 100%;
+  background: #38bdf8;
+  transition: width 0.3s ease;
+}
+
+.progress-bar:hover .progress {
+  width: 60%; /* fake interaction */
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.controls button:hover {
+  transform: scale(1.15);
+  color: #38bdf8;
+}
+
+.controls .play {
+  font-size: 2rem;
+}
+
+/* Hide checkbox */
+#play-toggle {
+  display: none;
+}
+
+/* Button container */
+.control-btn {
+  width: 70px;
+  height: 70px;
+  background: #020617;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease;
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Icons */
+.control-btn span {
+  font-size: 2rem;
+  position: absolute;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Default state */
+.pause {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* When checked (playing) */
+#play-toggle:checked + .control-btn .play {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+#play-toggle:checked + .control-btn .pause {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* hide radio buttons */
+input[type="radio"] {
+  display: none;
+}
+
+/* album */
+.album-art {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.album-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* show active image */
+#t1:checked ~ .album-art .img1,
+#t2:checked ~ .album-art .img2,
+#t3:checked ~ .album-art .img3 {
+  opacity: 1;
+}
+
+/* titles */
+.track-info h3 {
+  display: none;
+  text-align: center;
+}
+
+#t1:checked ~ .track-info .title1,
+#t2:checked ~ .track-info .title2,
+#t3:checked ~ .track-info .title3 {
+  display: block;
+}
+
+/* controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.controls label {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.progress-wrapper {
+  display: flex;
+  justify-content: center; /* centers the child horizontally */
+  margin: 20px 0;
+}
+
+.progress-wrapper input[type="range"] {
+  width: 80%; /* optional, you can adjust to make it shorter */
+}
+
+/* Hide all control sets by default */
+.controls.c1,
+.controls.c2,
+.controls.c3 {
+  display: none;
+}
+
+/* Show only the active track’s controls */
+#t1:checked ~ .controls.c1 { display: flex; }
+#t2:checked ~ .controls.c2 { display: flex; }
+#t3:checked ~ .controls.c3 { display: flex; }
+
+/* Hide all artists by default */
+.track-info p {
+  display: none;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Show only the artist for the selected track */
+#t1:checked ~ .track-info .artist1 { display: block; }
+#t2:checked ~ .track-info .artist2 { display: block; }
+#t3:checked ~ .track-info .artist3 { display: block; }
+
+
+

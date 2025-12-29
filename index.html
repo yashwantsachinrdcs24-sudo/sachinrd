@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+  <!-- 1️⃣ TRACK STATE (TOP – hidden) -->
+  <input type="radio" name="track" id="t1" checked>
+  <input type="radio" name="track" id="t2">
+  <input type="radio" name="track" id="t3">
+
+  <!-- 2️⃣ ALBUM ART -->
+  <div class="album-art">
+    <img src="The-One-From-Retro-Tamil-2025-20250411191133-500x500.jpg" class="img1">
+    <img src="maxresdefault.jpg" class="img2">
+    <img src="sddefault.jpg" class="img3">
+  </div>
+
+  <div class="track-info">
+  <!-- Track Titles -->
+  <h3 class="title1">THE ONE</h3>
+  <h3 class="title2">Udhungada Sangu</h3>
+  <h3 class="title3">Paiya Dei</h3>
+
+  <!-- Artist Names -->
+  <p class="artist1">Santhosh Narayanan</p>
+  <p class="artist2">Anirudh Ravichander</p>
+  <p class="artist3">Asal Kolaar</p>
+</div>
+
+  <div class="progress-wrapper">
+  <input type="range" min="0" max="100" value="30">
+  </div>
+
+
+  <!-- Controls for Track 1 -->
+<div class="controls c1">
+  <label for="t3">⏮</label> <!-- prev = track 3 -->
+  <label for="play-toggle" class="play">▶</label>
+  <label for="t2">⏭</label> <!-- next = track 2 -->
+</div>
+
+<!-- Controls for Track 2 -->
+<div class="controls c2">
+  <label for="t1">⏮</label> <!-- prev = track 1 -->
+  <label for="play-toggle" class="play">▶</label>
+  <label for="t3">⏭</label> <!-- next = track 3 -->
+</div>
+
+<!-- Controls for Track 3 -->
+<div class="controls c3">
+  <label for="t2">⏮</label> <!-- prev = track 2 -->
+  <label for="play-toggle" class="play">▶</label>
+  <label for="t1">⏭</label> <!-- next = track 1 -->
+</div>
+
+
+</div>
+
+</body>
+</html>
